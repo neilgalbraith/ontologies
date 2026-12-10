@@ -3,7 +3,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix : <http://www.example.org/businesstype> .
+@prefix : <https://raw.githubusercontent.com/neilgalbraith/ontologies/refs/heads/main/businessType.ttl#> .
 
 :colour a owl:Class ;
     rdfs:label "colour" ;
