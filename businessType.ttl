@@ -107,13 +107,13 @@
     rdfs:label "probability" ;
     rdfs:comment "A numeric value representing the likelihood that an event or outcome will occur." ;
     cmof:metaclass cmof:DataType ;
-    cmof:xsdType "xsd:integer" ;
+    cmof:xsdType "xsd:decimal" ;
     owl:equivalentClass [
         a rdfs:Datatype ;
-        owl:onDatatype xsd:integer ;
+        owl:onDatatype xsd:decimal ;
         owl:withRestrictions (
-            [ xsd:minInclusive 0 ]
-            [ xsd:maxInclusive 1 ]
+            [ xsd:minInclusive 0.0 ]
+            [ xsd:maxInclusive 1.0 ]
         )
     ] .
 
