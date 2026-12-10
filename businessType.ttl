@@ -1,0 +1,154 @@
+@prefix cmof: <http://www.omg.org/spec/MOF/2.0/cmof.xml#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.example.org/businesstype> .
+
+bt:colour a owl:Class ;
+    rdfs:label "colour" ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:string" ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:string ;
+        owl:withRestrictions (
+            [ xsd:pattern "^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$" ]
+        )
+    ] .
+
+bt:count a owl:Class ;
+    rdfs:label "count" ;
+    rdfs:comment "An integer value indicating the quantity of discrete items." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:integer" .
+
+bt:description a owl:Class ;
+    rdfs:label "description" ;
+    rdfs:comment "Free format text describing a related term." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:string" .
+
+bt:duration a owl:Class ;
+    rdfs:label "duration" ;
+    rdfs:comment "The length of a span of time." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:duration" .
+
+bt:emailAddress a owl:Class ;
+    rdfs:label "emailAddress" ;
+    rdfs:comment "A unique identifier for an electronic mailbox that allows users to send and receive messages over the internet." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:string" ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:string ;
+        owl:withRestrictions (
+            [ xsd:pattern "^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}$" ]
+        )
+    ] .
+
+bt:financialAmount a owl:Class ;
+    rdfs:label "financialAmount" ;
+    rdfs:comment "A numeric value that represents an amount of money." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:decimal" ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:decimal ;
+        owl:withRestrictions (
+            [ xsd:totalDigits "13"^^xsd:positiveInteger ]
+            [ xsd:fractionDigits "2"^^xsd:nonNegativeInteger ]
+        )
+    ] .
+
+bt:flag a owl:Class ;
+    rdfs:label "flag" ;
+    rdfs:comment "Boolean." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:boolean" .
+
+bt:itemName a owl:Class ;
+    rdfs:label "itemName" ;
+    rdfs:comment "A unique name used to identify a thing.  Human-readable." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:string" .
+
+bt:itemReference a owl:Class ;
+    rdfs:label "itemReference" ;
+    rdfs:comment "A unique code used to identify a thing.  Not human-readable." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:string" .
+
+bt:moment a owl:Class ;
+    rdfs:label "moment" ;
+    rdfs:comment "A point in time at any level of precision, from a year to sub-second." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:dateTime" .
+
+bt:percentage a owl:Class ;
+    rdfs:label "percentage" ;
+    rdfs:comment "A ratio expressed as a value out of 100." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:decimal" .
+
+bt:point a owl:Class ;
+    rdfs:label "point" ;
+    rdfs:comment "The co-ordinates of a point in 2- or 3- dimensional space." ;
+    cmof:metaclass cmof:DataType .
+
+bt:postalCode a owl:Class ;
+    rdfs:label "postalCode" ;
+    rdfs:comment "A structured alphanumeric code used to identify a geographic area defined for postal addressing." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:string" .
+
+bt:probability a owl:Class ;
+    rdfs:label "probability" ;
+    rdfs:comment "A numeric value representing the likelihood that an event or outcome will occur." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:integer" ;
+    owl:equivalentClass [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions (
+            [ xsd:minInclusive 0 ]
+            [ xsd:maxInclusive 1 ]
+        )
+    ] .
+
+bt:quantity a owl:Class ;
+    rdfs:label "quantity" ;
+    rdfs:comment "A numeric value representing a measurable amount of something, optionally associated with a unit of measure." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:decimal" .
+
+bt:rank a owl:Class ;
+    rdfs:label "rank" ;
+    rdfs:comment "A numeric or ordinal value indicating the relative position of an item within an ordered set." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:integer" .
+
+bt:ratio a owl:Class ;
+    rdfs:label "ratio" ;
+    rdfs:comment "A numeric value representing the proportional relationship between two quantities or measures." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:decimal" .
+
+bt:regularExpression a owl:Class ;
+    rdfs:label "regularExpression" ;
+    rdfs:comment "A character pattern that defines rules for matching, searching, or validating the format of text values." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:string" .
+
+bt:telephoneNumber a owl:Class ;
+    rdfs:label "telephoneNumber" ;
+    rdfs:comment "A structured sequence of digits and associated characters used to identify a telephone endpoint, potentially including country and area codes." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:string" .
+
+bt:uri a owl:Class ;
+    rdfs:label "uri" ;
+    rdfs:comment "A Uniform Resource Identifier that uniquely identifies or references a resource using a standardised character string." ;
+    cmof:metaclass cmof:DataType ;
+    cmof:xsdType "xsd:anyURI" .
